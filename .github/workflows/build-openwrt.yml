@@ -77,6 +77,10 @@ jobs:
         setenv dtb_loadaddr "0x21800000"
         setenv dtb_name "dtb"
         setenv boot_start "bootm ${kernel_loadaddr} - ${dtb_loadaddr}"
+        if fatload usb 0 ${kernel_loadaddr} uImage && fatload usb 0 ${dtb_loadaddr} ${dtb_name}; then
+            setenv bootargs "root=/dev/sda2 rootwait rw ${condev} fsck.repair=yes net.ifnames=0 mac=${mac}"
+            run boot_start
+        fi
         if fatload mmc 0 ${kernel_loadaddr} uImage && fatload mmc 0 ${dtb_loadaddr} ${dtb_name}; then
             setenv bootargs "root=/dev/mmcblk0p2 rootwait ro ${condev} fsck.repair=yes net.ifnames=0 mac=${mac}"
             run boot_start
@@ -86,6 +90,7 @@ jobs:
             run boot_start
         fi
         EOF
+
 
     - name: Load custom feeds
       run: |
