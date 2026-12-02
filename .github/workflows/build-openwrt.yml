@@ -68,6 +68,24 @@ jobs:
         df -hT $PWD
         git clone $REPO_URL -b $REPO_BRANCH openwrt
         ln -sf /workdir/openwrt $GITHUB_WORKSPACE/openwrt
+        
+    - name: 修补SD卡引导脚本
+      run: |
+        cat > openwrt/target/linux/amlogic/image/boot.txt <<'EOF'
+        setenv condev "console=ttyAML0,115200n8 no_console_suspend consoleblank=0"
+        setenv kernel_loadaddr "0x00208000"
+        setenv dtb_loadaddr "0x21800000"
+        setenv dtb_name "dtb"
+        setenv boot_start "bootm ${kernel_loadaddr} - ${dtb_loadaddr}"
+        if fatload mmc 0 ${kernel_loadaddr} uImage && fatload mmc 0 ${dtb_loadaddr} ${dtb_name}; then
+            setenv bootargs "root=/dev/mmcblk0p2 rootwait ro ${condev} fsck.repair=yes net.ifnames=0 mac=${mac}"
+            run boot_start
+        fi
+        if fatload mmc 1 ${kernel_loadaddr} uImage && fatload mmc 1 ${dtb_loadaddr} ${dtb_name}; then
+            setenv bootargs "root=/dev/mmcblk1p2 rootwait ro ${condev} fsck.repair=yes net.ifnames=0 mac=${mac}"
+            run boot_start
+        fi
+        EOF
 
     - name: Load custom feeds
       run: |
