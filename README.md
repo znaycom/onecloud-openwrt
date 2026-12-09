@@ -5,7 +5,7 @@
 
 ## 使用方法
 
-文件名包含burn的为线刷固件，解压后使用[Amlogic_USB_Burning_Tool](https://androiddatahost.com/khfj4)烧录。\不带burn的文件，通过balenaetcher刷入u盘或者sdcard。
+文件名包含burn的为线刷固件，解压后使用[Amlogic_USB_Burning_Tool](https://androiddatahost.com/khfj4)烧录。\为应对玩客云eMMC坏块问题，建议先给玩客云刷入1.3M的uboot，再通过balenaetcher刷入仓库里不带burn的文件到u盘或者sdcard。
 红灯闪是在启动中，启动完成后蓝灯常亮。首次启动时间可能会长一些(五分钟左右)。
 
 - 登录ip: 192.168.1.199
